@@ -1,0 +1,111 @@
+{
+  "strategy": "source_analyzed_functional_tests",
+  "planning": {
+    "mode": "deterministic_source_analysis",
+    "llmEnhanced": false,
+    "schemaVersion": "functional-test-plan.v3",
+    "endpointsDetected": 3,
+    "uiRoutesDetected": 2,
+    "pagesAnalyzed": 3,
+    "message": "Generated from deep source analysis: 3 API endpoint(s), 2 UI route(s), 3 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+    "coverageAnalysis": {
+      "existingTestsAnalyzed": 1,
+      "coveredEndpoints": [
+        "POST /registration/register"
+      ],
+      "coveredFlows": [
+        "register"
+      ],
+      "flowGaps": [
+        "login",
+        "invalid_login",
+        "protected",
+        "status_400",
+        "status_401",
+        "status_403",
+        "status_422"
+      ],
+      "duplicateEndpointTestsSkipped": 0
+    },
+    "llmProvider": "groq",
+    "llmMessage": "LLM returned no valid additional functional tests; deterministic plan retained."
+  },
+  "tests": [
+    {
+      "name": "POST /auth/logout returns success (IAuthEndPoint.java)",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "POST",
+      "path": "/auth/logout",
+      "expectedStatus": 200,
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "already_covered": false
+    },
+    {
+      "name": "POST /auth/login returns success (IAuthEndPoint.java)",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "POST",
+      "path": "/auth/login",
+      "expectedStatus": 200,
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "already_covered": false
+    },
+    {
+      "name": "POST / returns success (RegistrationEndPointImpl)",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "POST",
+      "path": "/",
+      "expectedStatus": 200,
+      "source_file": "RegistrationEndPointImpl.java",
+      "controller": "RegistrationEndPointImpl",
+      "already_covered": false
+    },
+    {
+      "name": "Spring Boot actuator health endpoint responds",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "GET",
+      "path": "/actuator/health",
+      "expectedStatus": 200,
+      "source_file": "auto-configured",
+      "controller": "SpringBootActuator",
+      "already_covered": false
+    },
+    {
+      "name": "Spring Boot application context loads (com.wissensalt.test.sar)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/",
+      "expectedStatus": 200,
+      "source_file": "SpringBootApplication",
+      "controller": "com.wissensalt.test.sar",
+      "already_covered": false
+    },
+    {
+      "name": "MockMVC: POST /auth/logout returns 2xx ()",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/auth/logout",
+      "expectedStatus": 200,
+      "method": "POST",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "already_covered": false
+    },
+    {
+      "name": "MockMVC: POST /auth/login returns 2xx ()",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/auth/login",
+      "expectedStatus": 200,
+      "method": "POST",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "already_covered": false
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "applicationType": "SPRING_BOOT_REST_API",
+  "frameworkSignals": {
+    "springBoot": true,
+    "restController": true,
+    "mvcController": false,
+    "uiFramework": "ANGULAR",
+    "hasUi": true,
+    "backendServesUi": false,
+    "frontendDecoupled": true,
+    "hasBackend": true,
+    "springBackend": true,
+    "nonSpringBackend": false,
+    "hasAuth": true,
+    "hasExistingTests": true,
+    "legacyEnterprise": false,
+    "openApiSpec": null,
+    "springBootPackage": "com.wissensalt.test.sar"
+  },
+  "recommendedFunctionalTools": [
+    "MOCK_MVC",
+    "REST_ASSURED"
+  ],
+  "eligibleFunctionalTools": [
+    "PLAYWRIGHT",
+    "SELENIUM",
+    "MOCK_MVC",
+    "REST_ASSURED"
+  ],
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": ""
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "source_file": "IAuthEndPoint.java",
+      "controller": "",
+      "route_type": ""
+    },
+    {
+      "method": "POST",
+      "path": "/",
+      "source_file": "RegistrationEndPointImpl.java",
+      "controller": "RegistrationEndPointImpl",
+      "route_type": "rest_api"
+    }
+  ],
+  "uiRoutes": [
+    {
+      "route": "/dashboard",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "component": "DashboardComponent"
+    },
+    {
+      "route": "/login",
+      "source_file": "app-routing.module.ts",
+      "page_type": "angular_route",
+      "component": "LoginFormComponent"
+    }
+  ],
+  "runtime": {
+    "requiresServerStartup": true,
+    "defaultPort": 8080,
+    "allocatedPort": 59345,
+    "baseUrl": "http://localhost:59345"
+  },
+  "_existing_tests_for_validation": {
+    "MOCK_MVC": [
+      "src/test/java/com/wissensalt/test/sar/SpringAngularRegistrationApplicationTests.java"
+    ]
+  },
+  "existingTestCoverage": {
+    "byTool": {
+      "SELENIUM": 1,
+      "MOCK_MVC": 1
+    },
+    "filesAnalyzed": 1,
+    "coveredEndpoints": [
+      "POST /registration/register"
+    ],
+    "coveredPaths": [
+      "/registration/register"
+    ],
+    "coveredFlows": [
+      "register"
+    ]
+  }
+}
